@@ -23,12 +23,20 @@ package de.tudarmstadt.ukp.inception.recommendation.imls.llm.client;
  * @param id
  *            identifier accepted by the provider (e.g. {@code gpt-4o-mini}, {@code llama3.1:8b})
  * @param displayName
- *            human-readable label; falls back to {@code id} when {@code null}
+ *            human-readable label; falls back to {@code id} when {@code null}, so callers can
+ *            always render {@link #displayName()} without checking for {@code null}
  */
 public record ModelInfo( //
         String id, //
         String displayName)
 {
+    public ModelInfo
+    {
+        if (displayName == null) {
+            displayName = id;
+        }
+    }
+
     public ModelInfo(String aId)
     {
         this(aId, null);
